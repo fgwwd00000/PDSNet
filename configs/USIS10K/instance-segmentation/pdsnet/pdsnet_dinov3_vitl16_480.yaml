@@ -1,0 +1,13 @@
+# PDS-Net on USIS10K (7 classes). DiveSeg's config evaluates on USIS10K_val; the test split is
+# registered as USIS10K_test:  --eval-only DATASETS.TEST "('USIS10K_test',)"
+_BASE_: ../../../pdsnet/Base-PDSNet.yaml
+MODEL:
+  SEM_SEG_HEAD:
+    NUM_CLASSES: 7
+DATASETS:
+  TRAIN: ("USIS10K_train",)
+  TEST: ("USIS10K_val",)
+SOLVER:
+  STEPS: (20000, 25000)
+  MAX_ITER: 30000
+OUTPUT_DIR: "./out_put/PDSNet_USIS10K_L"

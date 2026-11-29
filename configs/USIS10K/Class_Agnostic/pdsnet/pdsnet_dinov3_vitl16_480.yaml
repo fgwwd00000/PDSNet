@@ -1,0 +1,12 @@
+# PDS-Net on USIS10K, class-agnostic (salient instance) setting.
+_BASE_: ../../../pdsnet/Base-PDSNet.yaml
+MODEL:
+  SEM_SEG_HEAD:
+    NUM_CLASSES: 1
+DATASETS:
+  TRAIN: ("USIS10K_Class_Agnostic_train",)
+  TEST: ("USIS10K_Class_Agnostic_val",)
+SOLVER:
+  STEPS: (22000, 26000)
+  MAX_ITER: 30000
+OUTPUT_DIR: "./out_put/PDSNet_USIS10K_CA_L"
